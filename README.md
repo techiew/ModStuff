@@ -1,4 +1,4 @@
-# Mod stuff
+# Modding stuff
 Below are some of the most useful functions in the header.
 | Function | Description | Notes |
 | --- | --- | --- |
