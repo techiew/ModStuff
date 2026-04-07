@@ -2,7 +2,7 @@
 Below are some of the most useful functions in the header.
 | Function | Description | Notes |
 | --- | --- | --- |
-| `uintptr_t aob_scan(std::string aob)` | Scans the current process memory for the provided AOB. | AOB must be provided in the format "ff 01 ab ff". Wildcards can be provided with "?", e.g. "cd 14 ba ? 74 ? 00". |
+| `uintptr_t aob_scan(std::string aob)` | Scans the current process memory for the provided AOB. | AOB must be provided in the format "ff 01 ab ff". Wildcards can be provided with "?", e.g. "cd 14 ba ? 74 ? 00". Same format used in Cheat Engine. |
 | `bool replace_bytes_at_address(uintptr_t address, std::string expected_bytes, std::string new_bytes)` | Replace bytes that are expected to be at the provided address with new bytes. | If the expected bytes are not present at the address the bytes will not be modified and the function returns false. This is to avoid modifying the wrong memory and causing game crashes or unexpected behavior. |
 | `void mem_copy(uintptr_t destination, uintptr_t source, size_t num_bytes)`<br><br>`void mem_set(uintptr_t address, unsigned char byte, size_t num_bytes)` | Wrappers around C's memcpy and memset with added memory protection handling. | The memory at both the destination and source is temporarily modified to be PAGE_EXECUTE_READWRITE to avoid access violation errors. |
 | `void toggle_memory_protection(bool enable_protection, uintptr_t address, size_t size)` | Used in the above wrappers. | Toggles between the existing memory protection and PAGE_EXECUTE_READWRITE, effectively turning the memory protection on and off. The function remembers the original memory protection and restores it when toggled back on. |
